@@ -1,0 +1,1 @@
+{"description":"Cyber-Code: a local-first coding agent that runs on your machine. By CyberSage Technologies.","name":"cyber-code","private":true,"scripts":{"build-tokens":"node scripts/build-tokens.mjs"},"version":"10.5.0"}
