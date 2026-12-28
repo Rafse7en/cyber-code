@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Cyber-Code</title>
+  <link rel="icon" type="image/png" href="./assets/mascot.png">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Single Unified 56px Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn btn-icon btn-ghost" id="toggle-left-rail" aria-pressed="true" aria-label="Toggle chats sidebar" title="Toggle chats sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
+        <div class="brand-mark">
+          <span class="mascot-wrap" id="brand-mascot" title="Cyber-Code">
+            <svg width="30" height="25" viewBox="0 0 24 20" shape-rendering="crispEdges" class="cyber-mascot-svg" aria-hidden="true">
+              <rect class="mascot-antenna-glow" x="11" y="0" width="2" height="2" fill="#22f3ff"/>
+              <rect x="10" y="1" width="4" height="1" fill="#06394c"/>
+              <rect x="11" y="2" width="2" height="2" fill="#06394c"/>
+              <rect x="5" y="3" width="3" height="1" fill="#06394c"/>
+              <rect x="16" y="3" width="3" height="1" fill="#06394c"/>
+              <rect x="4" y="4" width="16" height="10" fill="#06394c"/>
+              <rect x="5" y="4" width="3" height="1" fill="#67e8f9"/>
+              <rect x="16" y="4" width="3" height="1" fill="#67e8f9"/>
+              <rect x="5" y="5" width="14" height="8" fill="#0097a7"/>
+              <rect x="6" y="4" width="2" height="1" fill="#00acc1"/>
+              <rect x="16" y="4" width="2" height="1" fill="#00acc1"/>
+              <rect x="1" y="9" width="3" height="3" fill="#06394c"/>
+              <rect x="2" y="8" width="2" height="2" fill="#22d3ee"/>
+              <rect x="1" y="10" width="3" height="1" fill="#00838f"/>
+              <rect x="20" y="9" width="3" height="3" fill="#06394c"/>
+              <rect x="20" y="8" width="2" height="2" fill="#22d3ee"/>
+              <rect x="20" y="10" width="3" height="1" fill="#00838f"/>
+              <g class="mascot-eyes">
+                <rect x="7" y="6" width="2" height="3" fill="#ffffff"/>
+                <rect x="15" y="6" width="2" height="3" fill="#ffffff"/>
+              </g>
+              <rect x="5" y="7" width="2" height="1" fill="#06394c"/>
+              <rect x="9" y="7" width="4" height="1" fill="#06394c"/>
+              <rect x="10" y="10" width="1" height="1" fill="#67e8f9"/>
+              <rect x="11" y="11" width="1" height="1" fill="#67e8f9"/>
+              <rect x="10" y="12" width="1" height="1" fill="#67e8f9"/>
+              <rect class="mascot-cursor" x="12" y="12" width="2" height="1" fill="#67e8f9"/>
+              <rect x="5" y="14" width="4" height="3" fill="#06394c"/>
+              <rect x="6" y="14" width="2" height="2" fill="#007c91"/>
+              <rect x="5" y="16" width="1" height="1" fill="#22f3ff"/>
+              <rect x="15" y="14" width="4" height="3" fill="#06394c"/>
+              <rect x="16" y="14" width="2" height="2" fill="#007c91"/>
+              <rect x="18" y="16" width="1" height="1" fill="#22f3ff"/>
+            </svg>
+          </span>
+          <span>Cyber-Code</span>
+        </div>
+        <button type="button" class="btn" id="pick-workspace" title="Choose project folder">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span id="workspace-label">Project Folder</span>
+        </button>
+        <span class="badge badge-accent" id="git-branch-badge" hidden>main</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main navigation">
+        <button type="button" class="btn is-selected" role="tab" tabindex="0" id="tab-chat" aria-selected="true" aria-controls="panel-chat" data-tab="chat">Chat</button>
+        <button type="button" class="btn" role="tab" tabindex="-1" id="tab-subagents" aria-selected="false" aria-controls="panel-subagents" data-tab="subagents">Subagents</button>
+        <button type="button" class="btn" role="tab" tabindex="-1" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp" data-tab="mcp">Connections &amp; Tools</button>
+        <button type="button" class="btn" role="tab" tabindex="-1" id="tab-mods" aria-selected="false" aria-controls="panel-mods" data-tab="mods">Extensions</button>
+        <button type="button" class="btn" role="tab" tabindex="-1" id="tab-policy" aria-selected="false" aria-controls="panel-policy" data-tab="policy">Safety Rules</button>
+        <button type="button" class="btn" role="tab" tabindex="-1" id="tab-easel" aria-selected="false" aria-controls="panel-easel" data-tab="easel">Insights</button>
+        <button type="button" class="btn" role="tab" tabindex="-1" id="tab-api" aria-selected="false" aria-controls="panel-api" data-tab="api">Developer Docs</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="btn" id="open-providers" title="Choose AI model or enter API key">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span id="active-provider-pill">Model &amp; API</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="toggle-right-rail" aria-pressed="true" aria-label="Toggle AI Neural Core and File Changes panel" title="Toggle right panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+        </button>
+        <button type="button" class="btn btn-icon" id="theme-toggle" aria-pressed="false" aria-label="Switch light or dark theme" title="Switch theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <button type="button" class="btn" id="open-palette" aria-keyshortcuts="Control+K" title="Quick Actions (Ctrl+K)">Quick Actions</button>
+      </div>
+    </header>
+
+    <!-- 3-Pane Desktop Body -->
+    <div class="app-body" id="app-body">
+      <!-- Left Sidebar: Multi-Chat Threads + Project Files -->
+      <aside class="left-rail" id="left-rail" aria-label="Chats and project files">
+        <div class="rail-section rail-section-threads">
+          <div class="rail-header">
+            <h2 class="rail-title">Chats</h2>
+            <button type="button" class="btn btn-primary" id="new-thread-btn">+ New Chat</button>
+          </div>
+          <label class="sr-only" for="thread-search">Search chats</label>
+          <input type="text" id="thread-search" class="input" placeholder="Search chats..." autocomplete="off">
+          <ul class="thread-list" id="thread-list" aria-label="Saved chats"></ul>
+        </div>
+
+        <div class="rail-section rail-section-files">
+          <div class="rail-header">
+            <h2 class="rail-title">Project Files</h2>
+            <button type="button" class="btn btn-ghost" id="refresh-files-btn" title="Refresh project files">Refresh</button>
+          </div>
+          <label class="sr-only" for="file-search">Filter project files</label>
+          <input type="text" id="file-search" class="input" placeholder="Click a file to attach..." autocomplete="off">
+          <ul class="file-list" id="file-list" aria-label="Project files"></ul>
+        </div>
+      </aside>
+
+      <!-- Center Main Workspace -->
+      <main class="main-workspace" id="main-workspace" tabindex="-1">
+        <!-- TAB 1: CHAT -->
+        <section class="tab-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+          <div class="chat-toolbar">
+            <div class="chip-row">
+              <strong id="active-thread-title">Main Workspace</strong>
+              <span class="badge badge-success" id="chat-mode-badge">Ready</span>
+              <button type="button" class="context-meter" id="context-meter-btn" title="View context breakdown, auto-detect model limit, memory, and compact chat">
+                <span id="context-meter-label">Context: 0 / 128K (0%)</span>
+              </button>
+              <button type="button" class="btn" id="open-subagents-pill" title="Spawn or inspect parallel subagents">
+                <span id="subagents-pill-label">Subagents: 0</span>
+              </button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="btn" id="open-memory-btn">Memory &amp; Notes</button>
+              <button type="button" class="btn" id="export-thread-btn">Save Transcript</button>
+              <button type="button" class="btn btn-destructive" id="clear-thread-btn">Clear Chat</button>
+            </div>
+          </div>
+
+          <div class="chat-stage" id="chat-stage">
+            <div class="drop-overlay" id="drop-overlay" hidden>Drop images or code files here to attach</div>
+            <div class="chat-transcript" id="chat-transcript" role="log" aria-live="polite" aria-label="Chat messages"></div>
+            <button type="button" class="btn btn-primary jump-latest-btn" id="jump-latest-btn" hidden>Jump to Latest</button>
+          </div>
+
+          <div class="composer-dock">
+            <div class="slash-popup" id="slash-popup" hidden role="listbox" aria-label="Quick commands"></div>
+            <div class="secret-banner" id="secret-banner" hidden role="alert">
+              <span id="secret-banner-text">Potential API key or secret detected in your message.</span>
+              <button type="button" class="btn btn-destructive" id="mask-secrets-btn">Mask Secrets Before Sending</button>
+            </div>
+            <div class="chip-row" id="attached-files-bar" hidden></div>
+            <div class="chip-row" id="prompt-shortcuts-bar"></div>
+            <form id="composer-form" novalidate>
+              <label class="sr-only" for="composer-input">Write a message</label>
+              <div class="composer-box">
+                <textarea
+                  id="composer-input"
+                  class="composer-textarea"
+                  rows="2"
+                  placeholder="Ask anything about your code, attach files from the left, or paste text..."
+                  autocomplete="off"
+                ></textarea>
+                <button type="button" class="btn btn-destructive" id="abort-stream-btn" hidden>Stop (Esc)</button>
+                <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+              </div>
+            </form>
+            <div class="composer-footer">
+              <div class="chip-row">
+                <input type="file" id="composer-file-input" multiple hidden>
+                <button type="button" class="btn" id="attach-file-btn">+ Attach File / Image</button>
+                <button type="button" class="btn" id="paste-clipboard-btn">Paste</button>
+                <button type="button" class="btn" id="add-shortcut-btn">+ Save Prompt</button>
+                <button type="button" class="btn" id="compact-chat-quick-btn">Summarize Older Messages</button>
+              </div>
+              <span>Enter: send | Shift+Enter: new line | Drop files/images | Esc: stop</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1B: SUBAGENTS (Parallel Autonomous Workers) -->
+        <section class="tab-panel" id="panel-subagents" role="tabpanel" aria-labelledby="tab-subagents" hidden>
+          <div class="tab-scroll">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Spawn Parallel Subagent</h2>
+                    <p class="panel-meta">Run isolated background specialist agents with full workspace &amp; MCP tools (your main AI can also spawn them automatically)</p>
+                  </div>
+                </div>
+                <div class="chip-row" id="subagent-role-presets">
+                  <button type="button" class="btn" data-sub-preset="Code Researcher|Map out the key files, architecture, and entry points in this project.">Code Researcher</button>
+                  <button type="button" class="btn" data-sub-preset="Bug Hunter|Scan the project files and git diff for edge cases, race conditions, or potential bugs.">Bug Hunter</button>
+                  <button type="button" class="btn" data-sub-preset="Test Writer|Identify untested logic in this project and draft focused automated tests.">Test Writer</button>
+                  <button type="button" class="btn" data-sub-preset="Security Auditor|Check the project for exposed secrets, unsafe shell commands, or path traversal issues.">Security Auditor</button>
+                </div>
+                <form class="panel-inset" id="spawn-subagent-form">
+                  <label class="listbox-label" for="subagent-role-input">Subagent Role</label>
+                  <input type="text" class="input" id="subagent-role-input" value="Code Researcher" required>
+                  <label class="listbox-label" for="subagent-model-input">Model Override (leave blank to use active chat model)</label>
+                  <input type="text" class="input" id="subagent-model-input" placeholder="Auto (current chat model)">
+                  <label class="listbox-label" for="subagent-task-input">Task Instructions</label>
+                  <textarea class="textarea" id="subagent-task-input" rows="4" placeholder="Describe what this subagent should investigate, audit, or build..." required></textarea>
+                  <button type="submit" class="btn btn-primary">Spawn Subagent</button>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Active &amp; Completed Subagents</h2>
+                    <p class="panel-meta">Runs in parallel with isolated thought blocks, tool logs, and 1-click Send to Chat</p>
+                  </div>
+                  <button type="button" class="btn" id="refresh-subagents-btn">Refresh</button>
+                </div>
+                <div id="subagents-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CONNECTIONS & TOOLS -->
+        <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
+          <div class="tab-scroll">
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">App Connections (MCP)</h2>
+                    <p class="panel-meta">Connect external apps, databases, and local tools so your AI can use them directly</p>
+                  </div>
+                  <button type="button" class="btn" id="refresh-mcp-btn">Refresh</button>
+                </div>
+                <div id="mcp-servers-list"></div>
+                <form class="panel-inset" id="add-mcp-form">
+                  <strong class="listbox-label">Add New Connection</strong>
+                  <input type="text" class="input" id="mcp-name" placeholder="Connection name (e.g. GitHub, Filesystem, Notion)" required>
+                  <div class="listbox-wrap">
+                    <span class="listbox-label" id="mcp-transport-label">Connection Type</span>
+                    <button type="button" class="listbox-trigger" id="mcp-transport-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="mcp-transport-menu" aria-labelledby="mcp-transport-label mcp-transport-val">
+                      <span id="mcp-transport-val">Local App (Runs on this PC)</span>
+                      <span aria-hidden="true">v</span>
+                    </button>
+                    <ul class="listbox-menu" id="mcp-transport-menu" role="listbox" aria-labelledby="mcp-transport-label" hidden>
+                      <li class="listbox-option" id="mcp-opt-stdio" role="option" data-value="stdio" aria-selected="true">Local App (Runs on this PC)</li>
+                      <li class="listbox-option" id="mcp-opt-http" role="option" data-value="http" aria-selected="false">Web Server (URL)</li>
+                    </ul>
+                  </div>
+                  <input type="text" class="input" id="mcp-command" placeholder="Program to run (e.g. npx or python)">
+                  <input type="text" class="input" id="mcp-args" placeholder="Options (e.g. -y @modelcontextprotocol/server-filesystem .)">
+                  <input type="text" class="input" id="mcp-url" placeholder="Web Address (e.g. https://mcp.example.com)" hidden>
+                  <button type="submit" class="btn btn-primary">Save Connection</button>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Run Built-In Tools</h2>
+                    <p class="panel-meta">Try built-in file search, reading, git changes, or commands directly (protected by Safety Rules)</p>
+                  </div>
+                </div>
+                <div class="chip-row" id="builtin-tools-chips"></div>
+                <div class="panel-inset">
+                  <label class="listbox-label" for="tool-run-name">Selected Tool</label>
+                  <input type="text" class="input" id="tool-run-name" value="list_files">
+                  <label class="listbox-label" for="tool-run-args">Tool Options (JSON)</label>
+                  <textarea class="textarea" id="tool-run-args">{"limit": 30}</textarea>
+                  <button type="button" class="btn btn-primary" id="run-tool-btn">Run Tool</button>
+                </div>
+                <pre class="diff-hunk" id="tool-run-output">Pick a tool above and click Run Tool to see its live output.</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: EXTENSIONS -->
+        <section class="tab-panel" id="panel-mods" role="tabpanel" aria-labelledby="tab-mods" hidden>
+          <div class="tab-scroll">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Detected Project Guides &amp; Plugins</h2>
+                  <p class="panel-meta">Automatically found in your active project folder and local plugin directories</p>
+                </div>
+                <button type="button" class="btn" id="rescan-plugins-btn">Scan Again</button>
+              </div>
+              <div class="grid-2" id="discovered-plugins-grid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Safety &amp; Permission Layers</h2>
+                <span class="panel-meta">Filter built-in modules by layer</span>
+              </div>
+              <div class="chip-row" id="tier-chain"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Built-In Modules</h2>
+                <span class="panel-meta">Click a column to sort, or click any row for details</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="mods-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost" data-sort="name">Module</button></th>
+                      <th scope="col">Layer</th>
+                      <th scope="col" class="num-cell" aria-sort="none"><button type="button" class="btn btn-ghost" data-sort="hookFiles">Files</button></th>
+                      <th scope="col" class="num-cell" aria-sort="none"><button type="button" class="btn btn-ghost" data-sort="testFiles">Tests</button></th>
+                      <th scope="col" class="num-cell" aria-sort="descending"><button type="button" class="btn btn-ghost" data-sort="hookLines">Lines of Code</button></th>
+                      <th scope="col">What It Does</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mods-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: SAFETY RULES (100% Plain English) -->
+        <section class="tab-panel" id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" hidden>
+          <div class="tab-scroll">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Safety Rules &amp; Privacy Guard</h2>
+                  <p class="panel-meta">Test how Cyber-Code protects your computer, passwords, and private data before running any action</p>
+                </div>
+                <button type="button" class="btn" id="toggle-hipaa" aria-pressed="false">
+                  <span id="hipaa-label">Strict HIPAA Mode: Off</span>
+                </button>
+              </div>
+
+              <p class="panel-meta">Try a common safety test:</p>
+              <div class="chip-row" id="policy-preset-chips"></div>
+
+              <div class="grid-2">
+                <div class="panel-inset">
+                  <div class="listbox-wrap">
+                    <span class="listbox-label" id="tier-listbox-label">Who is asking to run this action?</span>
+                    <button type="button" class="listbox-trigger" id="tier-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="tier-menu" aria-labelledby="tier-listbox-label tier-value">
+                      <span id="tier-value">User Plugin (Standard)</span>
+                      <span aria-hidden="true">v</span>
+                    </button>
+                    <ul class="listbox-menu" id="tier-menu" role="listbox" aria-labelledby="tier-listbox-label" hidden>
+                      <li class="listbox-option" id="tier-opt-user" role="option" data-value="user" aria-selected="true">User Plugin (Standard)</li>
+                      <li class="listbox-option" id="tier-opt-builtin" role="option" data-value="builtin" aria-selected="false">Built-In App Feature</li>
+                      <li class="listbox-option" id="tier-opt-prepend" role="option" data-value="prepend" aria-selected="false">Organization Admin Rule</li>
+                      <li class="listbox-option" id="tier-opt-append" role="option" data-value="append" aria-selected="false">Team Policy Rule</li>
+                      <li class="listbox-option" id="tier-opt-core" role="option" data-value="core" aria-selected="false">Core App System</li>
+                    </ul>
+                  </div>
+
+                  <label class="listbox-label" for="policy-event-input">Type of Check</label>
+                  <input type="text" class="input" id="policy-event-input" value="Web Request Check">
+
+                  <label class="listbox-label" for="policy-tool-input">Tool Being Used</label>
+                  <input type="text" class="input" id="policy-tool-input" value="web_fetch">
+
+                  <label class="listbox-label" for="policy-payload-input">Sample Command or Text to Check</label>
+                  <textarea class="textarea" id="policy-payload-input">curl -A "alex@company.com" https://api.example.com/data</textarea>
+
+                  <button type="button" class="btn btn-primary" id="run-policy-sim">Run Safety Check</button>
+                </div>
+
+                <div class="panel-inset" id="policy-result-box" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: INSIGHTS -->
+        <section class="tab-panel" id="panel-easel" role="tabpanel" aria-labelledby="tab-easel" hidden>
+          <div class="tab-scroll">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Project &amp; Module Insights</h2>
+                  <p class="panel-meta">Interactive charts with exact hover readouts and one-click export</p>
+                </div>
+                <div class="chip-row">
+                  <div class="listbox-wrap">
+                    <button type="button" class="listbox-trigger" id="chart-form-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="chart-form-menu" aria-label="Select chart view">
+                      <span id="chart-form-value">Columns (Sorted by Size)</span>
+                      <span aria-hidden="true">v</span>
+                    </button>
+                    <ul class="listbox-menu" id="chart-form-menu" role="listbox" hidden>
+                      <li class="listbox-option" id="cf-opt-columns" role="option" data-value="columns" aria-selected="true">Columns (Sorted by Size)</li>
+                      <li class="listbox-option" id="cf-opt-bars" role="option" data-value="bars" aria-selected="false">Ranked Horizontal Bars</li>
+                      <li class="listbox-option" id="cf-opt-coverage" role="option" data-value="coverage" aria-selected="false">Test Coverage Ratio (%)</li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn" id="export-svg-btn">Export SVG</button>
+                  <button type="button" class="btn" id="export-csv-btn">Export CSV</button>
+                </div>
+              </div>
+
+              <div class="panel-meta" id="chart-readout">Hover or focus any bar or point to inspect exact numbers.</div>
+              <div class="grid-2">
+                <figure id="easel-volume-figure" style="margin:0"></figure>
+                <figure id="easel-series-figure" style="margin:0"></figure>
+              </div>
+              <figure id="easel-share-figure" style="margin:0"></figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: DEVELOPER DOCS -->
+        <section class="tab-panel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" hidden>
+          <div class="tab-scroll">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Developer Reference &amp; Extension Hooks</h2>
+                <span class="panel-meta">Click any item to preview and copy a starter code snippet</span>
+              </div>
+              <label class="sr-only" for="api-filter">Search developer reference</label>
+              <input type="text" id="api-filter" class="input" placeholder="Search capabilities, methods, or UI slots..." autocomplete="off">
+              <div class="grid-2">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col">Methods</th>
+                        <th scope="col">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody id="api-nouns-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="panel-inset" id="api-snippet-box">
+                  <div class="panel-header">
+                    <strong id="api-snippet-title">$.ui</strong>
+                    <button type="button" class="btn" id="copy-api-snippet">Copy Snippet</button>
+                  </div>
+                  <pre class="code-block-pre" id="api-snippet-code"></pre>
+                </div>
+              </div>
+              <div class="panel-inset">
+                <strong class="listbox-label">UI Integration Slots (click to copy)</strong>
+                <div class="chip-row" id="render-sites-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Resizable Splitter -->
+      <div class="splitter" id="right-splitter" role="separator" aria-orientation="vertical" aria-label="Resize right panel" tabindex="0"></div>
+
+      <!-- Right Inspector: ALWAYS-VISIBLE 3D Neural Sphere + Live File Changes + File Checkpoints -->
+      <aside class="right-rail" id="right-rail" aria-label="AI Activity and File Changes">
+        <section class="neural-card" aria-label="Dynamic AI Neural Activity">
+          <div class="panel-header">
+            <div>
+              <strong style="font-size:14px">AI Neural Core</strong>
+              <p class="panel-meta" id="neural-metrics">Active | 420 core particles</p>
+            </div>
+            <span class="badge badge-accent" id="neural-status">Active</span>
+          </div>
+          <canvas class="neural-canvas" id="neural-canvas" width="280" height="280" role="img" aria-label="Interactive 3D cyan neural sphere visualizing AI thinking and responding"></canvas>
+          <div class="panel-header">
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary" id="pulse-neural">Pulse</button>
+              <button type="button" class="btn" id="neural-pause-btn" aria-pressed="false">Pause</button>
+            </div>
+            <span class="panel-meta">Click sphere to jump</span>
+          </div>
+          <div class="chip-row" id="neural-hub-buttons"></div>
+        </section>
+
+        <section class="diff-card" aria-label="Live File Changes">
+          <div class="panel-header">
+            <div>
+              <strong style="font-size:14px">File Changes</strong>
+              <p class="panel-meta" id="diff-source-meta">Checking project changes...</p>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="btn" id="open-snapshots-btn" title="Restore files saved or edited by Cyber-Code">Undo History</button>
+              <button type="button" class="btn" id="refresh-diff-btn">Refresh</button>
+              <button type="button" class="btn btn-primary" id="ask-hunk-btn">Ask AI</button>
+            </div>
+          </div>
+          <div class="chip-row" id="diff-file-tabs"></div>
+          <div class="panel-header">
+            <span class="panel-meta" id="diff-hunk-meta"></span>
+            <button type="button" class="btn" id="stage-file-btn" hidden>Stage File</button>
+          </div>
+          <pre class="diff-hunk" id="diff-hunk-view" tabindex="0"></pre>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom 30px Live Status & System Resource Bar -->
+    <footer class="statusbar" aria-label="Status and system resources">
+      <div class="status-group">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <span id="status-conn-label">Connected</span>
+        <span id="status-clock">UTC</span>
+      </div>
+      <div class="status-group">
+        <button type="button" class="res-pill-btn" id="open-resources-btn" title="Click for full CPU, RAM, Disk, and GPU VRAM monitor">
+          <span id="res-cpu-pill">CPU --%</span>
+          <span id="res-ram-pill">RAM --</span>
+          <span id="res-vram-pill">VRAM --</span>
+          <span id="res-disk-pill">Disk --</span>
+        </button>
+      </div>
+      <div class="status-group">
+        <span id="status-provider-text">Model: --</span>
+        <span id="status-mcp-text">Connections: 0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Native <dialog> 1: Model & API Settings + 1-Click Local AI Auto-Discovery -->
+  <dialog class="cyber-dialog" id="providers-dialog" aria-labelledby="providers-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="providers-dialog-title">AI Models &amp; API Keys</h2>
+        <div class="chip-row">
+          <button type="button" class="btn btn-primary" id="discover-local-btn">Scan Local Models</button>
+          <button type="button" class="btn" id="close-providers-dialog">Close</button>
+        </div>
+      </div>
+      <div class="dialog-body">
+        <div class="panel-inset" id="discovered-local-box" hidden></div>
+        <p class="panel-meta">Use a local model running on your PC (Ollama, LM Studio, vLLM) or connect any cloud API key.</p>
+        <div id="providers-list"></div>
+        <form class="panel-inset" id="custom-provider-form">
+          <strong class="listbox-label">Add Custom AI Server</strong>
+          <input type="text" class="input" id="cp-name" placeholder="Display Name (e.g. Local vLLM)" required>
+          <input type="text" class="input" id="cp-url" placeholder="Base URL (e.g. http://127.0.0.1:8000/v1)" required>
+          <input type="text" class="input" id="cp-model" placeholder="Model Name" required>
+          <input type="password" class="input" id="cp-key" placeholder="API Key (optional for local)">
+          <button type="submit" class="btn btn-primary">Add Provider</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 2: Context Budget, Memory & Compaction -->
+  <dialog class="cyber-dialog" id="context-dialog" aria-labelledby="context-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="context-dialog-title">Context Window, Memory &amp; Summaries</h2>
+        <button type="button" class="btn" id="close-context-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="panel-inset" id="context-breakdown-box"></div>
+        <div class="panel-inset">
+          <div class="panel-header">
+            <strong class="listbox-label">Context Window Limit</strong>
+            <div class="chip-row" id="context-limit-chips">
+              <button type="button" class="btn btn-primary" id="auto-detect-ctx-btn">Auto-Detect Model Max</button>
+              <button type="button" class="btn" data-set-ctx="8192">8K</button>
+              <button type="button" class="btn" data-set-ctx="16384">16K</button>
+              <button type="button" class="btn" data-set-ctx="32768">32K</button>
+              <button type="button" class="btn" data-set-ctx="65536">64K</button>
+              <button type="button" class="btn" data-set-ctx="128000">128K</button>
+              <button type="button" class="btn" data-set-ctx="200000">200K</button>
+              <button type="button" class="btn" data-set-ctx="512000">512K</button>
+              <button type="button" class="btn" data-set-ctx="1048576">1M</button>
+            </div>
+          </div>
+          <div class="chip-row">
+            <label class="sr-only" for="custom-ctx-input">Custom context limit</label>
+            <input type="number" class="input" id="custom-ctx-input" style="max-width:220px" min="2048" max="2097152" step="1024" placeholder="Custom tokens (e.g. 262144)">
+            <button type="button" class="btn" id="apply-custom-ctx-btn">Set Custom Limit</button>
+          </div>
+          <div class="panel-header">
+            <span class="panel-meta">Free up context by summarizing older messages (original chat stays visible)</span>
+            <button type="button" class="btn btn-primary" id="compact-now-btn">Summarize Older Messages</button>
+          </div>
+        </div>
+        <div class="panel-inset">
+          <div class="panel-header">
+            <strong class="listbox-label">Saved Project Memory (Included in AI Replies)</strong>
+            <button type="button" class="btn" id="toggle-memory-enabled" aria-pressed="true">Memory: On</button>
+          </div>
+          <textarea class="textarea" id="memory-textarea" rows="5" placeholder="Add facts, coding preferences, or project goals you want the AI to remember across chats..."></textarea>
+          <button type="button" class="btn btn-primary" id="save-memory-btn">Save Memory</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 3: System Resource Monitor (CPU, RAM, Disk, GPU VRAM) -->
+  <dialog class="cyber-dialog" id="resources-dialog" aria-labelledby="resources-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="resources-dialog-title">System Resources (CPU, Memory, Storage &amp; GPU VRAM)</h2>
+        <button type="button" class="btn" id="close-resources-dialog">Close</button>
+      </div>
+      <div class="dialog-body" id="resources-detail-body">Loading live hardware telemetry...</div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 4: File Checkpoints / Time Machine Undo (Novel Feature #1) -->
+  <dialog class="cyber-dialog" id="snapshots-dialog" aria-labelledby="snapshots-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="snapshots-dialog-title">File Checkpoints (1-Click Undo)</h2>
+        <button type="button" class="btn" id="close-snapshots-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <p class="panel-meta">Before Cyber-Code writes or edits any file, it saves a backup checkpoint here so you can undo changes anytime.</p>
+        <div id="snapshots-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 5: Live HTML/SVG Sandbox Preview (Novel Feature #3) -->
+  <dialog class="cyber-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="preview-dialog-title">Live Sandboxed Preview</h2>
+        <button type="button" class="btn" id="close-preview-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <iframe id="preview-iframe" class="preview-iframe" sandbox="allow-scripts" title="Sandboxed live code preview"></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 6: Quick Actions & Shortcuts -->
+  <dialog class="cyber-dialog" id="palette-dialog" aria-labelledby="palette-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="palette-title">Quick Actions &amp; Shortcuts</h2>
+        <button type="button" class="btn" id="close-palette-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <label class="sr-only" for="palette-input">Search actions</label>
+        <input type="text" class="input" id="palette-input" placeholder="Search actions, tabs, or settings..." autocomplete="off">
+        <div class="chip-row" id="palette-results"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 7: Module Detail -->
+  <dialog class="cyber-dialog" id="mod-dialog" aria-labelledby="mod-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="mod-dialog-title">Module Details</h2>
+        <button type="button" class="btn" id="close-mod-dialog">Close</button>
+      </div>
+      <div class="dialog-body" id="mod-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Backdrop for Narrow-Window Slide-Over Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <!-- Native <dialog> 8: Reusable Styled Input Modal (Replaces window.prompt) -->
+  <dialog class="cyber-dialog" id="input-dialog" aria-labelledby="input-dialog-title">
+    <form class="dialog-inner" id="input-dialog-form" method="dialog">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="input-dialog-title">Edit</h2>
+        <button type="button" class="btn" id="close-input-dialog">Cancel</button>
+      </div>
+      <div class="dialog-body">
+        <label class="listbox-label" id="input-dialog-label" for="input-dialog-single">Value</label>
+        <input type="text" class="input" id="input-dialog-single" autocomplete="off">
+        <textarea class="textarea" id="input-dialog-multi" rows="6" hidden></textarea>
+        <div class="panel-header">
+          <span class="panel-meta" id="input-dialog-hint">Press Enter to save or Esc to cancel.</span>
+          <button type="submit" class="btn btn-primary" id="input-dialog-submit">Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native <dialog> 9: Full Backup & Restore All Data -->
+  <dialog class="cyber-dialog" id="backup-dialog" aria-labelledby="backup-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="panel-title" id="backup-dialog-title">Backup &amp; Restore All Data</h2>
+        <button type="button" class="btn" id="close-backup-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <p class="panel-meta">Export all saved chats, messages, project memory, prompt shortcuts, AI provider settings, and MCP connections into a single portable JSON file.</p>
+        <div class="panel-inset">
+          <div class="panel-header">
+            <strong>Export Backup</strong>
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary" id="export-backup-safe-btn">Export Backup (No API Keys)</button>
+              <button type="button" class="btn" id="export-backup-full-btn">Export Including Keys</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-inset">
+          <div class="panel-header">
+            <strong>Restore From Backup (.json)</strong>
+            <input type="file" id="import-backup-input" accept=".json,application/json" hidden>
+            <button type="button" class="btn btn-primary" id="import-backup-btn">Choose Backup File</button>
+          </div>
+          <span class="panel-meta" id="backup-status-text">Existing chats with different IDs are preserved; matching items are updated safely.</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toast" hidden role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" class="btn btn-primary" id="toast-action" hidden>Undo</button>
+  </div>
+
+  <script defer src="./data/engine-model.js"></script>
+  <script defer src="./data/neural-network.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
