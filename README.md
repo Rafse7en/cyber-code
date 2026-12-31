@@ -141,7 +141,7 @@ The backend suite covers auth, policy decisions, secret scanning, storage, subag
 
 ## Status
 
-Cyber-Code v10.5.0 is in active development by CyberSage Technologies. It is used daily on real projects; expect fast iteration. License to be announced.
+Cyber-Code v10.5.0 is in active development by CyberSage Technologies. It is used daily on real projects; expect fast iteration. Released under the [MIT License](LICENSE).
 
 <p align="center">
   <img src="docs/mascot.png" alt="The Cyber-Code mascot" width="220">
